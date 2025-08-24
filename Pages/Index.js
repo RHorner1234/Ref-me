@@ -25,23 +25,39 @@ export default function Home() {
 
   if (!loggedIn) {
     return (
-      <div style={{ padding: 20 }}>
-        <h1>Discover & Share Referral Codes</h1>
-        <button onClick={() => setLoggedIn(true)}>Continue with Facebook</button>
+      <div style={{ padding: 20, textAlign: "center" }}>
+        <h1 style={{ fontSize: 24, marginBottom: 20 }}>Discover & Share Referral Codes</h1>
+        <button onClick={() => setLoggedIn(true)} style={{ backgroundColor: "#1877F2", color: "white", padding: 10, borderRadius: 6, width: "80%" }}>
+          Continue with Facebook
+        </button>
       </div>
     );
   }
 
   return (
-    <div style={{ padding: 20 }}>
-      <h2>Referral Dashboard</h2>
-      <input placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} />
-      <button onClick={addMyCode}>Share My Code</button>
-      <ul>
+    <div style={{ padding: 20, maxWidth: 400, margin: "auto" }}>
+      <h2 style={{ fontSize: 20, marginBottom: 10 }}>Referral Dashboard</h2>
+      <input 
+        placeholder="Search brands or friends..." 
+        value={search} 
+        onChange={(e) => setSearch(e.target.value)} 
+        style={{ padding: 8, width: "100%", marginBottom: 10, borderRadius: 5, border: "1px solid #ccc" }}
+      />
+      <button onClick={addMyCode} style={{ backgroundColor: "#28a745", color: "white", padding: 10, width: "100%", borderRadius: 6, marginBottom: 15 }}>
+        Share My Code
+      </button>
+      <div>
         {filtered.map(c => (
-          <li key={c.id}>{c.friend} shared {c.brand} code: {c.code}</li>
+          <div key={c.id} style={{ padding: 10, border: "1px solid #ddd", borderRadius: 6, marginBottom: 8 }}>
+            <strong>{c.friend}</strong> shared <strong>{c.brand}</strong> code: {c.code}
+            <div style={{ marginTop: 5 }}>
+              <button style={{ marginRight: 5, padding: 5, borderRadius: 4, border: "1px solid #aaa" }}>Copy</button>
+              <button style={{ padding: 5, borderRadius: 4, backgroundColor: "#1877F2", color: "white", border: "none" }}>Share</button>
+            </div>
+          </div>
         ))}
-      </ul>
+        {filtered.length === 0 && <p style={{ color: "#888", textAlign: "center" }}>No codes found.</p>}
+      </div>
     </div>
   );
 }
